@@ -37,9 +37,6 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
 
-      - name: Add Homebrew to PATH
-        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
-
       - name: Reconcile latest stable Ori release
         id: update
         env:
@@ -58,14 +55,6 @@ jobs:
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Register checkout as tap
-        if: steps.update.outputs.changed == 'true'
-        run: brew tap OpenRouterLabs/tap "$GITHUB_WORKSPACE"
-
-      - name: Check updated formula
-        if: steps.update.outputs.changed == 'true'
-        run: scripts/check
 
       - name: Open or update formula pull request
         if: steps.update.outputs.changed == 'true'
@@ -113,7 +102,7 @@ jobs:
 
           - Version: \`$VERSION\`
           - Release: https://github.com/OpenRouterLabs/ori-releases/releases/tag/$tag
-          - Validation: \`scripts/check\`
+          - Validation: PR CI (\`Check tap\`)
 
           This pull request is maintained by the \`Update Ori\` workflow.
           BODY

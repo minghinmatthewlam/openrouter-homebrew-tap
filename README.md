@@ -46,8 +46,7 @@ Each run reads the latest stable release from `OpenRouterLabs/ori-releases`. The
 If the formula is stale, the workflow performs these steps:
 
 1. Update the version, immutable URLs, and four checksums in `Formula/ori.rb`.
-2. Run `scripts/check`.
-3. Open or update the `automation/update-ori` pull request.
+2. Open or update the `automation/update-ori` pull request so PR CI (`Check tap`) validates and tests it.
 
 The workflow requires these Actions secrets:
 
